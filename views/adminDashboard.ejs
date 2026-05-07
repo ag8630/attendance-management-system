@@ -1,0 +1,106 @@
+<% layout('layouts/boilerplate') %>
+
+<style>
+    .shape {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.3;
+        pointer-events: none;
+    }
+    .shape-1 {
+        background: #6366f1;
+        width: 320px;
+        height: 320px;
+        top: 15%;
+        left: 10%;
+        animation: float 8s ease-in-out infinite alternate;
+    }
+    .shape-2 {
+        background: #10b981;
+        width: 260px;
+        height: 260px;
+        bottom: 10%;
+        right: 12%;
+        animation: float 6s ease-in-out infinite alternate-reverse;
+    }
+    .shape-3 {
+        background: #f59e0b;
+        width: 200px;
+        height: 200px;
+        top: 45%;
+        right: 25%;
+        animation: float 7s ease-in-out infinite alternate;
+    }
+    @keyframes float {
+        0% { transform: translateY(0px) translateX(0px); }
+        100% { transform: translateY(-20px) translateX(12px); }
+    }
+</style>
+
+<div class="min-h-screen py-16 px-4 sm:px-6 lg:px-8 flex items-center justify-center relative overflow-hidden">
+    
+    <div class="absolute inset-0 pointer-events-none z-0">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="w-full max-w-5xl bg-white/10 backdrop-blur-2xl border border-white/20 rounded-3xl shadow-2xl p-8 md:p-12 text-white relative z-10">
+        
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-500/20 text-indigo-400 mb-4 border border-indigo-400/30 shadow-inner">
+                <i class="fas fa-user-shield text-2xl"></i>
+            </div>
+            
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-3">
+                Welcome <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-green-400"><%= adminName %></span> !! 
+                <span class="wave-emoji animate-pulse">👋</span>
+            </h1>
+            
+            <p class="text-indigo-200 text-sm md:text-base max-w-xl mx-auto">
+                Seamlessly manage enterprise personnel, verify attendance records, and review requests from a single dashboard.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <a href="/admin/employees/add" 
+               class="group flex flex-col items-center bg-white/5 hover:bg-indigo-500/10 border border-white/10 hover:border-indigo-400/30 rounded-2xl p-6 transition-all duration-300 transform hover:-translate-y-1.5 active:translate-y-0 shadow-lg hover:shadow-indigo-500/20 backdrop-blur-sm">
+                <div class="w-14 h-14 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-user-plus text-xl"></i>
+                </div>
+                <span class="text-lg font-bold text-gray-200 group-hover:text-indigo-300 transition-colors">Add Employee</span>
+                <span class="text-xs text-indigo-400/80 mt-1">Register new staff member</span>
+            </a>
+
+            <a href="/admin/view-employees" 
+               class="group flex flex-col items-center bg-white/5 hover:bg-green-500/10 border border-white/10 hover:border-green-400/30 rounded-2xl p-6 transition-all duration-300 transform hover:-translate-y-1.5 active:translate-y-0 shadow-lg hover:shadow-green-500/20 backdrop-blur-sm">
+                <div class="w-14 h-14 rounded-xl bg-green-500/20 text-green-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-users text-xl"></i>
+                </div>
+                <span class="text-lg font-bold text-gray-200 group-hover:text-green-300 transition-colors">View Employees</span>
+                <span class="text-xs text-green-400/80 mt-1">Manage personnel records</span>
+            </a>
+
+            <a href="/admin/leaves" 
+               class="group flex flex-col items-center bg-white/5 hover:bg-amber-500/10 border border-white/10 hover:border-amber-400/30 rounded-2xl p-6 transition-all duration-300 transform hover:-translate-y-1.5 active:translate-y-0 shadow-lg hover:shadow-amber-500/20 backdrop-blur-sm">
+                <div class="w-14 h-14 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-file-alt text-xl"></i>
+                </div>
+                <span class="text-lg font-bold text-gray-200 group-hover:text-amber-300 transition-colors">Leave Request</span>
+                <span class="text-xs text-amber-400/80 mt-1">Review pending leaves</span>
+            </a>
+
+            <a href="/admin/attendance" 
+               class="group flex flex-col items-center bg-white/5 hover:bg-sky-500/10 border border-white/10 hover:border-sky-400/30 rounded-2xl p-6 transition-all duration-300 transform hover:-translate-y-1.5 active:translate-y-0 shadow-lg hover:shadow-sky-500/20 backdrop-blur-sm">
+                <div class="w-14 h-14 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-tools text-xl"></i>
+                </div>
+                <span class="text-lg font-bold text-gray-200 group-hover:text-sky-300 transition-colors">Modify Attendance</span>
+                <span class="text-xs text-sky-400/80 mt-1">Adjust logs and statuses</span>
+            </a>
+
+        </div>
+    </div>
+</div>

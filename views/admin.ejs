@@ -1,0 +1,197 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="min-h-screen py-10 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+    <div class="w-full max-w-md bg-white/10 backdrop-blur-2xl border border-white/20 rounded-3xl shadow-2xl p-8 md:p-10 text-white">
+
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-500/20 text-indigo-400 mb-4 border border-indigo-400/30 shadow-inner">
+                <i class="fas fa-user-shield text-2xl"></i>
+            </div>
+            <h2 class="text-3xl font-extrabold tracking-tight mb-2">
+                <% if (!showRegister) { %>Admin Login<% } else { %>Create Admin<% } %>
+            </h2>
+            <p class="text-indigo-200 text-sm">
+                <% if (!showRegister) { %>Access your enterprise management console<% } else { %>Initialize your secure administrative account<% } %>
+            </p>
+        </div>
+
+        <% if (!showRegister) { %>
+            <form action="/admin/login" method="POST" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-medium text-indigo-200 mb-2" for="adminName">Admin Name</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400"><i class="fas fa-user"></i></span>
+                        <input type="text" name="adminName" id="adminName" required placeholder="Enter Admin Name" 
+                            class="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-indigo-200 mb-2" for="password">Password</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400"><i class="fas fa-lock"></i></span>
+                        <input type="password" name="password" id="password" required placeholder="••••••••" 
+                            class="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-4 mt-2 bg-indigo-500 hover:bg-indigo-600 text-white font-bold rounded-xl shadow-lg hover:shadow-indigo-500/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+
+            <p class="mt-8 text-center text-sm text-indigo-300">
+                Don't have an account? <a href="/admin?register=true" class="text-indigo-400 hover:text-indigo-300 font-semibold underline decoration-dotted underline-offset-4">Sign Up</a>
+            </p>
+
+        <% } else { %>
+            <form action="/admin/create" method="POST" id="signupForm" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-medium text-indigo-200 mb-2" for="adminName">New Admin Name</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400"><i class="fas fa-user-plus"></i></span>
+                        <input type="text" name="adminName" required placeholder="Enter new admin name" 
+                            class="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-indigo-200 mb-2" for="email">Admin Email</label>
+                    <div class="flex gap-3">
+                        <div class="relative flex-grow">
+                            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400"><i class="fas fa-envelope"></i></span>
+                            <input type="email" name="email" id="email" required placeholder="name@company.com" 
+                                class="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                        </div>
+                        <button type="button" id="sendOtpBtn" class="px-4 py-3 bg-indigo-600/60 border border-indigo-400/30 hover:bg-indigo-600 text-indigo-100 text-sm font-semibold rounded-xl transition-all flex items-center justify-center">
+                            Send OTP
+                        </button>
+                    </div>
+                    <small id="otpMsg" class="block mt-1 text-xs text-indigo-300"></small>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-indigo-200 mb-2" for="otp">6-digit OTP</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400"><i class="fas fa-shield-halved"></i></span>
+                        <input type="text" name="otp" required placeholder="Enter OTP" 
+                            class="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-indigo-200 mb-2" for="passInput">New Password</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400"><i class="fas fa-lock"></i></span>
+                        <input type="password" name="password" id="passInput" required onkeyup="validatePassword(this.value)" placeholder="••••••••" 
+                            class="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                    </div>
+                    
+                    <div id="passRequirements" class="space-y-1 mt-2 text-xs">
+                        <div id="req-len" class="text-red-400"><i class="fas fa-times mr-1"></i> Min 8 Characters</div>
+                        <div id="req-up" class="text-red-400"><i class="fas fa-times mr-1"></i> One Uppercase Letter</div>
+                        <div id="req-num" class="text-red-400"><i class="fas fa-times mr-1"></i> One Number & Special Char</div>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" disabled class="w-full py-4 mt-2 bg-green-500 hover:bg-green-600 text-gray-950 font-bold rounded-xl shadow-lg hover:shadow-green-500/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+                    <i class="fas fa-user-plus"></i> Sign Up
+                </button>
+            </form>
+
+            <p class="mt-8 text-center text-sm text-indigo-300">
+                Already have an account? <a href="/admin" class="text-indigo-400 hover:text-indigo-300 font-semibold underline decoration-dotted underline-offset-4">Login</a>
+            </p>
+        <% } %>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+            <div class="mt-6 p-4 rounded-xl bg-red-500/10 border border-red-500/30 flex items-center gap-3 text-red-200 text-sm justify-center">
+                <i class="fas fa-exclamation-triangle text-red-400"></i>
+                <span><%= error %></span>
+            </div>
+        <% } %>
+
+    </div>
+</div>
+
+<script>
+    // 1. Password Validation Logic
+    function validatePassword(p) {
+        const len = p.length >= 8;
+        const up = /[A-Z]/.test(p);
+        const num = /[0-9]/.test(p) && /[!@#$%^&*]/.test(p);
+
+        const rLen = document.getElementById('req-len');
+        const rUp = document.getElementById('req-up');
+        const rNum = document.getElementById('req-num');
+        const btn = document.getElementById('submitBtn');
+
+        if (len) {
+            rLen.className = 'text-green-400';
+            rLen.innerHTML = '<i class="fas fa-check mr-1"></i> Min 8 Characters';
+        } else {
+            rLen.className = 'text-red-400';
+            rLen.innerHTML = '<i class="fas fa-times mr-1"></i> Min 8 Characters';
+        }
+
+        if (up) {
+            rUp.className = 'text-green-400';
+            rUp.innerHTML = '<i class="fas fa-check mr-1"></i> One Uppercase Letter';
+        } else {
+            rUp.className = 'text-red-400';
+            rUp.innerHTML = '<i class="fas fa-times mr-1"></i> One Uppercase Letter';
+        }
+
+        if (num) {
+            rNum.className = 'text-green-400';
+            rNum.innerHTML = '<i class="fas fa-check mr-1"></i> One Number & Special Char';
+        } else {
+            rNum.className = 'text-red-400';
+            rNum.innerHTML = '<i class="fas fa-times mr-1"></i> One Number & Special Char';
+        }
+
+        // Enable button only if all conditions met
+        btn.disabled = !(len && up && num);
+    }
+
+    // 2. OTP Sending Logic
+    const sendOtpBtn = document.getElementById('sendOtpBtn');
+    if (sendOtpBtn) {
+        sendOtpBtn.addEventListener('click', async () => {
+            const email = document.getElementById('email').value;
+            const msg = document.getElementById('otpMsg');
+            
+            if (!email) {
+                alert("Please enter email first");
+                return;
+            }
+
+            sendOtpBtn.disabled = true;
+            sendOtpBtn.innerText = "Sending...";
+
+            try {
+                const response = await fetch('/admin/send-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    msg.innerText = "OTP sent to your email!";
+                    msg.className = "text-green-400 text-xs mt-1 block";
+                } else {
+                    msg.innerText = "Failed to send OTP.";
+                    msg.className = "text-red-400 text-xs mt-1 block";
+                    sendOtpBtn.disabled = false;
+                }
+            } catch (err) {
+                console.error(err);
+                msg.innerText = "Error sending OTP.";
+                msg.className = "text-red-400 text-xs mt-1 block";
+                sendOtpBtn.disabled = false;
+            }
+            sendOtpBtn.innerText = "Resend OTP";
+        });
+    }
+</script>

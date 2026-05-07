@@ -1,0 +1,199 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #0f172a;
+  color: #f3f4f6;
+  overflow-x: hidden;
+}
+
+/* Hide navbar on this page */
+.navbar,
+.navbar-custom {
+  display: none !important;
+}
+
+/* Section wrapper centers the card */
+.admin-dashboard-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 1.5rem;
+}
+
+/* Glassmorphism card - made darker for higher contrast */
+.dashboard-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 800px;
+  padding: 3rem;
+  border-radius: 28px;
+  background: rgba(15, 23, 42, 0.85); /* Darker solid background for readability */
+  backdrop-filter: blur(16px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Top welcome text */
+.dashboard-heading {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.025em;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.8); /* Added strong shadow to pop text */
+}
+
+.wave-emoji {
+  margin-left: 0.3rem;
+}
+
+.dashboard-subtitle {
+  text-align: center;
+  color: #e2e8f0; /* Brighter secondary text for high contrast */
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin-bottom: 2.5rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* 2x2 grid of buttons */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(180px, 1fr));
+  gap: 1.8rem 2.5rem;
+}
+
+/* Base button style */
+.dashboard-btn {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.1rem 1.5rem;
+  border-radius: 18px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dashboard-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  filter: brightness(1.15);
+}
+
+.dashboard-btn:active {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* Emoji + text styling */
+.btn-emoji {
+  font-size: 1.4rem;
+}
+
+.btn-text {
+  letter-spacing: 0.4px;
+}
+
+/* Individual button colors */
+/* Blue – Add Employee */
+.btn-add {
+  background: linear-gradient(135deg, #4f46e5, #3730a3);
+}
+
+/* Greenish – View Employees */
+.btn-view {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+/* Reddish – Leave Request */
+.btn-leave {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* Yellowish – Modify Attendance */
+.btn-modify {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #0f172a;
+}
+
+/* Floating background shapes */
+.background-shapes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.25;
+}
+
+.shape-1 {
+  background: #6366f1;
+  width: 320px;
+  height: 320px;
+  top: 15%;
+  left: 10%;
+  animation: float 8s ease-in-out infinite alternate;
+}
+
+.shape-2 {
+  background: #f59e0b;
+  width: 260px;
+  height: 260px;
+  bottom: 10%;
+  right: 12%;
+  animation: float 6s ease-in-out infinite alternate-reverse;
+}
+
+.shape-3 {
+  background: #10b981;
+  width: 200px;
+  height: 200px;
+  top: 45%;
+  right: 25%;
+  animation: float 7s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) translateX(0px); }
+  100% { transform: translateY(-20px) translateX(12px); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .dashboard-heading {
+    font-size: 2rem;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+}

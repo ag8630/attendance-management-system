@@ -1,0 +1,100 @@
+<% layout('layouts/boilerplate') %>
+
+<style>
+    .shape {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.3;
+        pointer-events: none;
+    }
+    .shape-1 {
+        background: #6366f1;
+        width: 320px;
+        height: 320px;
+        top: 15%;
+        left: 10%;
+        animation: float 8s ease-in-out infinite alternate;
+    }
+    .shape-2 {
+        background: #10b981;
+        width: 260px;
+        height: 260px;
+        bottom: 10%;
+        right: 12%;
+        animation: float 6s ease-in-out infinite alternate-reverse;
+    }
+    .shape-3 {
+        background: #f59e0b;
+        width: 200px;
+        height: 200px;
+        top: 45%;
+        right: 25%;
+        animation: float 7s ease-in-out infinite alternate;
+    }
+    @keyframes float {
+        0% { transform: translateY(0px) translateX(0px); }
+        100% { transform: translateY(-20px) translateX(12px); }
+    }
+</style>
+
+<div class="min-h-screen py-16 px-4 sm:px-6 lg:px-8 flex items-center justify-center relative overflow-hidden">
+    
+    <div class="absolute inset-0 pointer-events-none z-0">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="w-full max-w-2xl bg-white/10 backdrop-blur-2xl border border-white/20 rounded-3xl shadow-2xl p-8 md:p-12 text-white relative z-10">
+        
+        <div class="text-center mb-10">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-500/20 text-indigo-400 mb-4 border border-indigo-400/30 shadow-inner">
+                <i class="fas fa-camera-retro text-2xl"></i>
+            </div>
+            
+            <h1 class="text-4xl font-extrabold tracking-tight mb-2">Mark Your Attendance</h1>
+            <p class="text-indigo-200 text-sm">Position your face within the circle and click capture</p>
+        </div>
+
+        <div class="dashboard-subtitle text-center mb-6" style="display: none;">
+            <strong><%= typeof user !== 'undefined' && user ? user.Employee_Id : '' %></strong>
+        </div>
+
+        <div id="loading-status" class="text-center p-3 mb-6 bg-indigo-500/10 border border-indigo-400/20 rounded-xl text-indigo-300 font-medium" style="display: none;">
+            <i class="fas fa-spinner fa-spin mr-2"></i> Loading face recognition models...
+        </div>
+
+        <div id="capture-status" class="text-center p-3 mb-6 bg-indigo-500/10 border border-indigo-400/20 rounded-xl text-indigo-300 font-medium" style="display: none; font-size: 0.9rem;"></div>
+
+        <div class="flex flex-col items-center">
+            
+            <div class="w-72 h-72 rounded-full overflow-hidden relative border-4 border-indigo-400/40 shadow-2xl bg-gray-950 flex items-center justify-center mb-8">
+                <video id="video" autoplay playsinline class="w-full h-full object-cover"></video>
+                <img id="captured-preview" src="" alt="Captured Image" style="display: none;" class="w-full h-full object-cover rounded-full">
+                <canvas id="canvas" style="display: none;"></canvas>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4 w-full max-w-md">
+                
+                <button id="captureBtn" class="px-6 py-4 bg-indigo-500 hover:bg-indigo-600 text-white font-bold rounded-xl shadow-lg hover:shadow-indigo-500/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 flex-1 min-w-[12rem]" disabled type="button">
+                    <i class="fas fa-camera"></i> <span>Capture Image</span>
+                </button>
+
+                <button id="retakeBtn" class="px-6 py-4 bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold rounded-xl shadow-lg hover:shadow-amber-500/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 flex-1 min-w-[8rem]" style="display: none" type="button">
+                    <i class="fas fa-redo"></i> Retake
+                </button>
+
+                <button id="submitBtn" class="px-6 py-4 bg-green-500 hover:bg-green-600 text-gray-950 font-bold rounded-xl shadow-lg hover:shadow-green-500/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 flex-1 min-w-[12rem]" style="display: none" type="button">
+                    <i class="fas fa-check"></i> Submit Attendance
+                </button>
+
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+<script defer src="/js/attendance.js"></script>

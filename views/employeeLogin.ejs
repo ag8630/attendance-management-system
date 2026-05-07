@@ -1,0 +1,110 @@
+<% layout('layouts/boilerplate') %>
+
+<style>
+    .shape {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.3;
+        pointer-events: none;
+    }
+    .shape-1 {
+        background: #f59e0b;
+        width: 320px;
+        height: 320px;
+        top: 15%;
+        left: 10%;
+        animation: float 8s ease-in-out infinite alternate;
+    }
+    .shape-2 {
+        background: #6366f1;
+        width: 260px;
+        height: 260px;
+        bottom: 10%;
+        right: 12%;
+        animation: float 6s ease-in-out infinite alternate-reverse;
+    }
+    .shape-3 {
+        background: #10b981;
+        width: 200px;
+        height: 200px;
+        top: 45%;
+        right: 25%;
+        animation: float 7s ease-in-out infinite alternate;
+    }
+    @keyframes float {
+        0% { transform: translateY(0px) translateX(0px); }
+        100% { transform: translateY(-20px) translateX(12px); }
+    }
+</style>
+
+<div class="min-h-screen py-16 px-4 sm:px-6 lg:px-8 flex items-center justify-center relative overflow-hidden">
+    
+    <div class="absolute inset-0 pointer-events-none z-0">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="w-full max-w-md bg-white/10 backdrop-blur-2xl border border-white/20 rounded-3xl shadow-2xl p-8 md:p-10 text-white relative z-10">
+        
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-500/20 text-amber-400 mb-4 border border-amber-400/30 shadow-inner">
+                <i class="fas fa-user-lock text-2xl"></i>
+            </div>
+            
+            <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">Employee Login</h1>
+            <p class="text-amber-200/80 text-xs md:text-sm max-w-xs mx-auto">
+                Enter your Employee ID and password to access your dashboard.
+            </p>
+        </div>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+            <div class="p-4 mb-6 rounded-xl bg-red-500/20 border border-red-500/30 text-red-300 text-sm font-medium flex items-center gap-3 shadow-inner animate-shake">
+                <i class="fas fa-exclamation-circle"></i>
+                <span><%= error %></span>
+            </div>
+        <% } %>
+
+        <form action="/employee/login" method="POST" class="space-y-5">
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2" for="Employee_Id">Employee ID</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400"><i class="fas fa-id-card"></i></span>
+                    <input 
+                        type="text" 
+                        id="Employee_Id" 
+                        name="Employee_Id" 
+                        placeholder="Enter Employee ID" 
+                        value="<%= typeof email !== 'undefined' ? email : '' %>"
+                        class="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all" 
+                        required 
+                    />
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2" for="password">Password</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400"><i class="fas fa-lock"></i></span>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Enter password" 
+                        class="w-full pl-11 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all" 
+                        required 
+                    />
+                </div>
+            </div>
+
+            <div class="pt-4">
+                <button type="submit" class="w-full py-4 bg-amber-500 hover:bg-amber-600 text-gray-950 font-extrabold text-lg rounded-xl shadow-xl hover:shadow-amber-500/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
+                    <i class="fas fa-sign-in-alt"></i> <span>Login</span>
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
